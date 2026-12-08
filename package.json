@@ -1,0 +1,61 @@
+{
+  "name": "exchange-cal",
+  "version": "0.1.0",
+  "description": "Zero-dependency TypeScript exchange and futures trading calendar keyed by ISO-10383 MIC codes (Node, Bun, Deno, Edge).",
+  "keywords": [
+    "exchange-calendar",
+    "market-hours",
+    "trading-hours",
+    "nyse",
+    "nasdaq",
+    "cme",
+    "futures",
+    "fintech",
+    "typescript",
+    "zero-dependency",
+    "iso-10383"
+  ],
+  "repository": "github:itsjobangrewal/exchange-cal",
+  "license": "MIT",
+  "author": "Joban Grewal",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "exchange-cal": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-v8": "^2.1.8",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
