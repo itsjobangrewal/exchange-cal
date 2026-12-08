@@ -1,0 +1,35 @@
+import { defineExchange } from "../core/validate.js";
+
+export const XLON = defineExchange({
+  mic: "XLON",
+  name: "London Stock Exchange",
+  country: "GB",
+  timezone: "Europe/London",
+  assetClass: "equities",
+  weekdays: [1, 2, 3, 4, 5],
+  regular: { start: "08:00", end: "16:30" },
+  holidays: {
+    "2025-01-01": "New Year's Day",
+    "2025-04-18": "Good Friday",
+    "2025-04-21": "Easter Monday",
+    "2025-05-05": "Early May Bank Holiday",
+    "2025-05-26": "Spring Bank Holiday",
+    "2025-08-25": "Summer Bank Holiday",
+    "2025-12-25": "Christmas Day",
+    "2025-12-26": "Boxing Day",
+    "2026-01-01": "New Year's Day",
+    "2026-04-03": "Good Friday",
+    "2026-04-06": "Easter Monday",
+    "2026-05-04": "Early May Bank Holiday",
+    "2026-05-25": "Spring Bank Holiday",
+    "2026-08-31": "Summer Bank Holiday",
+    "2026-12-25": "Christmas Day",
+    "2026-12-28": "Boxing Day (Observed)",
+  },
+  earlyCloses: {
+    "2025-12-24": { close: "12:30", reason: "Christmas Eve" },
+    "2025-12-31": { close: "12:30", reason: "New Year's Eve" },
+    "2026-12-24": { close: "12:30", reason: "Christmas Eve" },
+    "2026-12-31": { close: "12:30", reason: "New Year's Eve" },
+  },
+});
