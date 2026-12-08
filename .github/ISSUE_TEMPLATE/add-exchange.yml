@@ -1,0 +1,26 @@
+name: Add New Exchange Calendar
+description: Request or claim a new ISO-10383 MIC exchange calendar
+title: "[Exchange] Add <MIC> (<Exchange Name>)"
+labels: ["good-first-issue", "exchange"]
+body:
+  - type: input
+    id: mic
+    attributes:
+      label: ISO-10383 MIC Code
+      placeholder: e.g. XETR, XTKS, XHKG, XASX
+    validations:
+      required: true
+  - type: input
+    id: timezone
+    attributes:
+      label: IANA Timezone
+      placeholder: e.g. Europe/Berlin, Asia/Tokyo
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official Exchange Calendar URL
+      placeholder: Link to official exchange trading hours / holiday page
+    validations:
+      required: true
