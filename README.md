@@ -46,6 +46,16 @@ tradingDaysBetween("XNSE", new Date("2026-01-01"), new Date("2026-01-31"));
 | `XTSE` | Toronto Stock Exchange | CA | `America/Toronto` | Equities |
 | `XNSE` | National Stock Exchange of India | IN | `Asia/Kolkata` | Equities |
 | `XLON` | London Stock Exchange | GB | `Europe/London` | Equities |
+| `XETR` | Deutsche Boerse Xetra | DE | `Europe/Berlin` | Equities |
+| `XTKS` | Tokyo Stock Exchange | JP | `Asia/Tokyo` | Equities |
+| `XHKG` | Hong Kong Stock Exchange | HK | `Asia/Hong_Kong` | Equities |
+| `XASX` | Australian Securities Exchange | AU | `Australia/Sydney` | Equities |
+| `XKRX` | Korea Exchange | KR | `Asia/Seoul` | Equities |
+| `XPAR` | Euronext Paris | FR | `Europe/Paris` | Equities |
+| `XSWX` | SIX Swiss Exchange | CH | `Europe/Zurich` | Equities |
+| `XSES` | Singapore Exchange | SG | `Asia/Singapore` | Equities |
+| `BVMF` | B3 (Brasil Bolsa Balcao) | BR | `America/Sao_Paulo` | Equities |
+| `XBOM` | BSE (Bombay Stock Exchange) | IN | `Asia/Kolkata` | Equities |
 
 Missing your exchange? Adding one takes ~15 minutes—see [CONTRIBUTING.md](CONTRIBUTING.md).
 
