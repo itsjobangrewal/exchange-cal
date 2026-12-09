@@ -16,6 +16,10 @@
     "iso-10383"
   ],
   "repository": "github:itsjobangrewal/exchange-cal",
+  "homepage": "https://github.com/itsjobangrewal/exchange-cal#readme",
+  "bugs": {
+    "url": "https://github.com/itsjobangrewal/exchange-cal/issues"
+  },
   "license": "MIT",
   "author": "Joban Grewal",
   "type": "module",
@@ -32,11 +36,7 @@
       "require": "./dist/index.cjs"
     }
   },
-  "files": [
-    "dist",
-    "README.md",
-    "LICENSE"
-  ],
+  "files": ["dist", "README.md", "LICENSE"],
   "engines": {
     "node": ">=18.0.0"
   },

@@ -101,11 +101,7 @@ export function getSessionStatus(mic: string, date: Date = new Date()): SessionS
   return "closed";
 }
 
-export function isOpen(
-  mic: string,
-  date: Date = new Date(),
-  options: IsOpenOptions = {},
-): boolean {
+export function isOpen(mic: string, date: Date = new Date(), options: IsOpenOptions = {}): boolean {
   const status = getSessionStatus(mic, date);
   if (status === "regular") return true;
   if (options.includeExtended && (status === "pre-market" || status === "after-hours")) {

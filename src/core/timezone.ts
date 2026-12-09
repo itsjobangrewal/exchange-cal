@@ -103,11 +103,7 @@ export function weekdayOfDateStr(dateStr: string): number {
   return new Date(Date.UTC(y, m - 1, d)).getUTCDay();
 }
 
-export function localDateTimeToUtc(
-  dateStr: string,
-  timeStr: string,
-  timeZone: string,
-): Date {
+export function localDateTimeToUtc(dateStr: string, timeStr: string, timeZone: string): Date {
   const [y, m, d] = dateStr.split("-").map(Number) as [number, number, number];
   const [hh, mm] = timeStr.split(":").map(Number) as [number, number];
   const targetUtcMs = Date.UTC(y, m - 1, d, hh, mm, 0, 0);

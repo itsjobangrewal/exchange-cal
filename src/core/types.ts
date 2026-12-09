@@ -1,11 +1,6 @@
 export type AssetClass = "equities" | "futures" | "multi";
 
-export type SessionStatus =
-  | "pre-market"
-  | "regular"
-  | "after-hours"
-  | "maintenance"
-  | "closed";
+export type SessionStatus = "pre-market" | "regular" | "after-hours" | "maintenance" | "closed";
 
 export interface SessionWindow {
   /** Local exchange start time in 24-hour HH:MM format */

@@ -23,7 +23,10 @@ export function validateExchangeSpec(spec: ExchangeSpec): string[] {
   if (!TIME_RE.test(spec.regular.start) || !TIME_RE.test(spec.regular.end)) {
     errors.push(`Invalid regular session window on ${spec.mic}.`);
   }
-  if (spec.preMarket && (!TIME_RE.test(spec.preMarket.start) || !TIME_RE.test(spec.preMarket.end))) {
+  if (
+    spec.preMarket &&
+    (!TIME_RE.test(spec.preMarket.start) || !TIME_RE.test(spec.preMarket.end))
+  ) {
     errors.push(`Invalid preMarket window on ${spec.mic}.`);
   }
   if (
