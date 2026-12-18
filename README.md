@@ -39,6 +39,30 @@ getSessionStatus("XCME"); // "regular" | "maintenance" | "closed"
 tradingDaysBetween("XNSE", new Date("2026-01-01"), new Date("2026-01-31"));
 ```
 
+## Holidays & Early Closes
+
+Market holidays are closed all day (no pre-market or after-hours sessions), and early-close days end the regular session at the holiday-eve cutoff without an after-hours session:
+
+```ts
+import { isEarlyClose, isHoliday, isOpen, nextOpen, tradingDaysBetween } from "exchange-cal";
+
+// 2026-01-01 (New Year's Day holiday on NYSE)
+isHoliday("XNYS", new Date("2026-01-01T15:00:00Z")); // true
+isOpen("XNYS", new Date("2026-01-01T15:00:00Z"));    // false
+nextOpen("XNYS", new Date("2026-01-01T15:00:00Z"));  // 2026-01-02T14:30:00.000Z (09:30 EST)
+
+// 2026-12-24 (Christmas Eve early close at 13:00 EST)
+isEarlyClose("XNYS", new Date("2026-12-24T17:00:00Z")); // true
+isOpen("XNYS", new Date("2026-12-24T17:30:00Z"));       // true  (12:30 EST)
+isOpen("XNYS", new Date("2026-12-24T18:30:00Z"));       // false (13:30 EST, after early close)
+isOpen("XNYS", new Date("2026-12-24T18:30:00Z"), { includeExtended: true }); // false (no after-hours)
+
+// Skips Christmas Day (Fri 2026-12-25) and the weekend to Monday
+nextOpen("XNYS", new Date("2026-12-24T18:30:00Z"));     // 2026-12-28T14:30:00.000Z
+tradingDaysBetween("XNYS", new Date("2026-12-23T12:00:00Z"), new Date("2026-12-28T12:00:00Z"));
+// ["2026-12-23", "2026-12-24", "2026-12-28"]
+```
+
 ## Supported Exchanges
 
 | MIC | Exchange | Country | Timezone | Asset Class |
