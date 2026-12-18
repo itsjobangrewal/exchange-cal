@@ -9,7 +9,7 @@ describe("Exchange specs", () => {
     });
   }
 
-  it("registers all 16 exchanges", () => {
+  it("registers all 17 exchanges", () => {
     expect(Object.keys(EXCHANGES).sort()).toEqual([
       "BVMF",
       "XASX",
@@ -17,6 +17,7 @@ describe("Exchange specs", () => {
       "XCME",
       "XETR",
       "XHKG",
+      "XJSE",
       "XKRX",
       "XLON",
       "XNAS",
@@ -66,5 +67,10 @@ describe("Exchange specs", () => {
     // XBOM: 2026-01-02 10:00 IST (04:30 UTC) -> open; 2026-01-26 -> Republic Day holiday
     expect(isOpen("XBOM", new Date("2026-01-02T04:30:00Z"))).toBe(true);
     expect(isOpen("XBOM", new Date("2026-01-26T04:30:00Z"))).toBe(false);
+
+    // XJSE: 2026-01-02 10:00 SAST (08:00 UTC) -> open; 08:45 SAST (06:45 UTC) -> pre-market; 2026-04-27 -> Freedom Day holiday
+    expect(isOpen("XJSE", new Date("2026-01-02T08:00:00Z"))).toBe(true);
+    expect(getSessionStatus("XJSE", new Date("2026-01-02T06:45:00Z"))).toBe("pre-market");
+    expect(isOpen("XJSE", new Date("2026-04-27T08:00:00Z"))).toBe(false);
   });
 });

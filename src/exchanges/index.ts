@@ -5,6 +5,7 @@ import { XBOM } from "./xbom.js";
 import { XCME } from "./xcme.js";
 import { XETR } from "./xetr.js";
 import { XHKG } from "./xhkg.js";
+import { XJSE } from "./xjse.js";
 import { XKRX } from "./xkrx.js";
 import { XLON } from "./xlon.js";
 import { XNAS } from "./xnas.js";
@@ -23,6 +24,7 @@ export {
   XCME,
   XETR,
   XHKG,
+  XJSE,
   XKRX,
   XLON,
   XNAS,
@@ -52,4 +54,5 @@ export const EXCHANGES: Record<string, ExchangeSpec> = {
   XSES,
   BVMF,
   XBOM,
+  XJSE,
 };
