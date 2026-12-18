@@ -59,6 +59,7 @@ tradingDaysBetween("XNSE", new Date("2026-01-01"), new Date("2026-01-31"));
 | `XSES` | Singapore Exchange | SG | `Asia/Singapore` | Equities |
 | `BVMF` | B3 (Brasil Bolsa Balcao) | BR | `America/Sao_Paulo` | Equities |
 | `XBOM` | BSE (Bombay Stock Exchange) | IN | `Asia/Kolkata` | Equities |
+| `XSHG` | Shanghai Stock Exchange | CN | `Asia/Shanghai` | Equities |
 
 Missing your exchange? Adding one takes ~15 minutes—see [CONTRIBUTING.md](CONTRIBUTING.md).
 

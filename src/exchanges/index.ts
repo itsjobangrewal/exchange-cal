@@ -12,6 +12,7 @@ import { XNSE } from "./xnse.js";
 import { XNYS } from "./xnys.js";
 import { XPAR } from "./xpar.js";
 import { XSES } from "./xses.js";
+import { XSHG } from "./xshg.js";
 import { XSWX } from "./xswx.js";
 import { XTKS } from "./xtks.js";
 import { XTSE } from "./xtse.js";
@@ -30,6 +31,7 @@ export {
   XNYS,
   XPAR,
   XSES,
+  XSHG,
   XSWX,
   XTKS,
   XTSE,
@@ -52,4 +54,5 @@ export const EXCHANGES: Record<string, ExchangeSpec> = {
   XSES,
   BVMF,
   XBOM,
+  XSHG,
 };
