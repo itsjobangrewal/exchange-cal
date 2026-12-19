@@ -5,9 +5,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.2.0] - 2026-12-19
 
-> Note: `exchange-cal` has not yet been published to npm.
+First npm release.
 
 ### Added
 - Spec fields for split sessions, overnight, overrides, and calendar coverage: `SessionStatus` `"break"` and `"overnight"`, `ExchangeSpec.breaks`, `ExchangeSpec.overnight`, `ExchangeSpec.seasonalSessions`, `ExchangeSpec.sessionOverrides` (including `SessionOverride.open`), `ExchangeSpec.sourceUrl`, `ExchangeSpec.calendarThrough`, and `EarlyClose.afterHours`.

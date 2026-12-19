@@ -1,6 +1,6 @@
 {
   "name": "exchange-cal",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Zero-dependency TypeScript exchange and futures trading calendar keyed by ISO-10383 MIC codes (Node, Bun, Deno, Edge).",
   "keywords": [
     "exchange-calendar",
