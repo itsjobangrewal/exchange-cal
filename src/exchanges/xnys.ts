@@ -7,9 +7,11 @@ export const XNYS = defineExchange({
   timezone: "America/New_York",
   assetClass: "equities",
   weekdays: [1, 2, 3, 4, 5],
-  preMarket: { start: "04:00", end: "09:30" },
+  // Core NYSE trading session only (06:30 order entry is not executable trading;
+  // Arca extended sessions 04:00-09:30 / 16:00-20:00 are intentionally excluded).
   regular: { start: "09:30", end: "16:00" },
-  afterHours: { start: "16:00", end: "20:00" },
+  sourceUrl: "https://www.nyse.com/markets/hours-calendars",
+  calendarThrough: "2028-12-31",
   holidays: {
     "2025-01-01": "New Year's Day",
     "2025-01-09": "National Day of Mourning for Jimmy Carter",
@@ -42,6 +44,15 @@ export const XNYS = defineExchange({
     "2027-09-06": "Labor Day",
     "2027-11-25": "Thanksgiving Day",
     "2027-12-24": "Christmas Day (Observed)",
+    "2028-01-17": "Martin Luther King, Jr. Day",
+    "2028-02-21": "Washington's Birthday",
+    "2028-04-14": "Good Friday",
+    "2028-05-29": "Memorial Day",
+    "2028-06-19": "Juneteenth National Independence Day",
+    "2028-07-04": "Independence Day",
+    "2028-09-04": "Labor Day",
+    "2028-11-23": "Thanksgiving Day",
+    "2028-12-25": "Christmas Day",
   },
   earlyCloses: {
     "2025-07-03": { close: "13:00", reason: "Day before Independence Day" },
@@ -50,5 +61,7 @@ export const XNYS = defineExchange({
     "2026-11-27": { close: "13:00", reason: "Day after Thanksgiving" },
     "2026-12-24": { close: "13:00", reason: "Christmas Eve" },
     "2027-11-26": { close: "13:00", reason: "Day after Thanksgiving" },
+    "2028-07-03": { close: "13:00", reason: "Day before Independence Day" },
+    "2028-11-24": { close: "13:00", reason: "Day after Thanksgiving" },
   },
 });

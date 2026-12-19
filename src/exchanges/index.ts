@@ -5,6 +5,7 @@ import { XBOM } from "./xbom.js";
 import { XCME } from "./xcme.js";
 import { XETR } from "./xetr.js";
 import { XHKG } from "./xhkg.js";
+import { XJSE } from "./xjse.js";
 import { XKRX } from "./xkrx.js";
 import { XLON } from "./xlon.js";
 import { XNAS } from "./xnas.js";
@@ -12,6 +13,7 @@ import { XNSE } from "./xnse.js";
 import { XNYS } from "./xnys.js";
 import { XPAR } from "./xpar.js";
 import { XSES } from "./xses.js";
+import { XSHG } from "./xshg.js";
 import { XSWX } from "./xswx.js";
 import { XTKS } from "./xtks.js";
 import { XTSE } from "./xtse.js";
@@ -23,6 +25,7 @@ export {
   XCME,
   XETR,
   XHKG,
+  XJSE,
   XKRX,
   XLON,
   XNAS,
@@ -30,12 +33,13 @@ export {
   XNYS,
   XPAR,
   XSES,
+  XSHG,
   XSWX,
   XTKS,
   XTSE,
 };
 
-export const EXCHANGES: Record<string, ExchangeSpec> = {
+export const EXCHANGES = {
   XNYS,
   XNAS,
   XCME,
@@ -52,4 +56,6 @@ export const EXCHANGES: Record<string, ExchangeSpec> = {
   XSES,
   BVMF,
   XBOM,
-};
+  XJSE,
+  XSHG,
+} satisfies Record<string, ExchangeSpec>;

@@ -9,7 +9,21 @@ export const XBOM = defineExchange({
   weekdays: [1, 2, 3, 4, 5],
   preMarket: { start: "09:00", end: "09:15" },
   regular: { start: "09:15", end: "15:30" },
-  afterHours: { start: "15:40", end: "16:00" },
+  // Post-close session moved to 15:50-16:00 effective 2026-12-07 (CAS 15:30-15:40 for eligible securities).
+  afterHours: { start: "15:50", end: "16:00" },
+  sourceUrl: "https://www.bseindia.com/static/markets/marketinfo/listholi.aspx",
+  calendarThrough: "2028-12-31",
+  // Note: 2027 and 2028 holiday lists are provisional pending official BSE circulars.
+  sessionOverrides: {
+    // Provisional Diwali Muhurat special session (Sunday); verify against final BSE circular.
+    // Source: https://www.bseindia.com/static/markets/marketinfo/listholi.aspx
+    "2026-11-08": {
+      open: true,
+      regular: { start: "14:20", end: "15:30" },
+      preMarket: null,
+      afterHours: null,
+    },
+  },
   holidays: {
     "2025-02-26": "Mahashivratri",
     "2025-03-14": "Holi",
@@ -25,6 +39,7 @@ export const XBOM = defineExchange({
     "2025-10-22": "Diwali-Balipratipada",
     "2025-11-05": "Prakash Gurpurb Sri Guru Nanak Dev",
     "2025-12-25": "Christmas",
+    "2026-01-15": "Municipal Corporation Election (Maharashtra)",
     "2026-01-26": "Republic Day",
     "2026-03-03": "Holi",
     "2026-03-26": "Shri Ram Navami",
@@ -40,5 +55,32 @@ export const XBOM = defineExchange({
     "2026-11-10": "Diwali-Balipratipada",
     "2026-11-24": "Prakash Gurpurb Sri Guru Nanak Dev",
     "2026-12-25": "Christmas",
+    // 2027 provisional pending official circular (Holi Mar 22 disputed; Oct 29 Diwali/Muhurat expected)
+    "2027-01-26": "Republic Day",
+    "2027-03-10": "Id-Ul-Fitr (Ramadan Eid)",
+    "2027-03-22": "Holi",
+    "2027-03-26": "Good Friday",
+    "2027-04-14": "Dr. Baba Saheb Ambedkar Jayanti",
+    "2027-04-15": "Shri Ram Navami",
+    "2027-04-19": "Shri Mahavir Jayanti",
+    "2027-05-17": "Bakri Id",
+    "2027-06-16": "Muharram",
+    "2027-10-29": "Diwali Laxmi Pujan",
+    // 2028 provisional pending official circular
+    "2028-01-26": "Republic Day",
+    "2028-02-24": "Mahashivratri",
+    "2028-04-04": "Shri Ram Navami",
+    "2028-04-07": "Shri Mahavir Jayanti",
+    "2028-04-14": "Good Friday / Dr. Baba Saheb Ambedkar Jayanti",
+    "2028-05-01": "Maharashtra Day",
+    "2028-05-05": "Bakri Id",
+    "2028-08-15": "Independence Day",
+    "2028-08-24": "Ganesh Chaturthi",
+    "2028-09-27": "Dussehra",
+    "2028-10-02": "Mahatma Gandhi Jayanti",
+    "2028-10-17": "Diwali Laxmi Pujan",
+    "2028-10-18": "Diwali-Balipratipada",
+    "2028-11-02": "Prakash Gurpurb Sri Guru Nanak Dev",
+    "2028-12-25": "Christmas",
   },
 });

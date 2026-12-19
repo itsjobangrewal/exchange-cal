@@ -1,6 +1,13 @@
 export type AssetClass = "equities" | "futures" | "multi";
 
-export type SessionStatus = "pre-market" | "regular" | "after-hours" | "maintenance" | "closed";
+export type SessionStatus =
+  | "overnight"
+  | "pre-market"
+  | "regular"
+  | "break"
+  | "after-hours"
+  | "maintenance"
+  | "closed";
 
 export interface SessionWindow {
   /** Local exchange start time in 24-hour HH:MM format */
@@ -9,11 +16,33 @@ export interface SessionWindow {
   end: string;
 }
 
+export interface SessionOverride {
+  /** Force a date open (even on weekends/holidays) or closed (even on normal trading days) */
+  open?: boolean;
+  /** Override regular trading hours for the date/season */
+  regular?: SessionWindow;
+  /** Override pre-market hours; null removes pre-market for the date/season */
+  preMarket?: SessionWindow | null;
+  /** Override after-hours session; null removes after-hours for the date/season */
+  afterHours?: SessionWindow | null;
+  /** Override intraday breaks inside the regular session */
+  breaks?: readonly SessionWindow[];
+}
+
+export interface SeasonalSession extends SessionOverride {
+  /** Inclusive start date in YYYY-MM-DD format */
+  from: string;
+  /** Inclusive end date in YYYY-MM-DD format */
+  to: string;
+}
+
 export interface EarlyClose {
   /** Local exchange close time in 24-hour HH:MM format */
   close: string;
   /** Human-readable reason (e.g., "Day after Thanksgiving") */
   reason: string;
+  /** Optional shortened after-hours window; omitted means no after-hours session. */
+  afterHours?: SessionWindow;
 }
 
 export interface ExchangeSpec {
@@ -31,10 +60,22 @@ export interface ExchangeSpec {
   weekdays: readonly number[];
   /** Regular trading hours */
   regular: SessionWindow;
+  /** Optional intraday breaks inside the regular session (for example lunch). */
+  breaks?: readonly SessionWindow[];
+  /** Official exchange hours/holiday-calendar source used for this spec. */
+  sourceUrl?: string;
+  /** Last local calendar date (YYYY-MM-DD) covered by holiday/early-close data. */
+  calendarThrough?: string;
+  /** Optional overnight session; start > end crosses local midnight and belongs to next trade date */
+  overnight?: SessionWindow;
   /** Optional pre-market session */
   preMarket?: SessionWindow;
   /** Optional after-hours session */
   afterHours?: SessionWindow;
+  /** Single-date session overrides keyed by YYYY-MM-DD */
+  sessionOverrides?: Record<string, SessionOverride>;
+  /** Seasonal session overrides covering inclusive [from, to] YYYY-MM-DD date ranges */
+  seasonalSessions?: readonly SeasonalSession[];
   /**
    * For nearly-24h futures exchanges (e.g., CME Globex):
    * opens on Sunday at sundayOpen, runs continuously through Friday at fridayClose,
