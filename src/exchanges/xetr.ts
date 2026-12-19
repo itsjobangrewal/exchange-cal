@@ -8,6 +8,11 @@ export const XETR = defineExchange({
   assetClass: "equities",
   weekdays: [1, 2, 3, 4, 5],
   regular: { start: "09:00", end: "17:30" },
+  sourceUrl:
+    "https://www.cashmarket.deutsche-boerse.com/cash-en/Trading-Calendar-and-Trading-Hours-4302118",
+  calendarThrough: "2028-12-31",
+  // Note: 2026-12-30 final trading day early close time is unverified and omitted;
+  // 2027-12-30 may similarly deviate. Ascension, Whit Monday, and Corpus Christi are trading days.
   holidays: {
     "2025-01-01": "New Year's Day",
     "2025-04-18": "Good Friday",
@@ -29,5 +34,11 @@ export const XETR = defineExchange({
     "2027-03-29": "Easter Monday",
     "2027-12-24": "Christmas Eve",
     "2027-12-31": "New Year's Eve",
+    // Official Deutsche Boerse calendar published through 2032
+    "2028-04-14": "Good Friday",
+    "2028-04-17": "Easter Monday",
+    "2028-05-01": "Labour Day",
+    "2028-12-25": "Christmas Day",
+    "2028-12-26": "Boxing Day",
   },
 });

@@ -8,6 +8,9 @@ export const XSWX = defineExchange({
   assetClass: "equities",
   weekdays: [1, 2, 3, 4, 5],
   regular: { start: "09:00", end: "17:30" },
+  sourceUrl:
+    "https://www.six-group.com/en/products-services/the-swiss-stock-exchange/trading/trading-provisions/trading-hours.html",
+  calendarThrough: "2028-12-31",
   holidays: {
     "2025-01-01": "New Year's Day",
     "2025-01-02": "Berchtold's Day",
@@ -38,5 +41,14 @@ export const XSWX = defineExchange({
     "2027-05-17": "Whit Monday",
     "2027-12-24": "Christmas Eve",
     "2027-12-31": "New Year's Eve",
+    // 2028 provisional (rule-derived; official SIX 2028 calendar not yet published)
+    "2028-04-14": "Good Friday",
+    "2028-04-17": "Easter Monday",
+    "2028-05-01": "Labour Day",
+    "2028-05-25": "Ascension Day",
+    "2028-06-05": "Whit Monday",
+    "2028-08-01": "Swiss National Day",
+    "2028-12-25": "Christmas Day",
+    "2028-12-26": "St. Stephen's Day",
   },
 });

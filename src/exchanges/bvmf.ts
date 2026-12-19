@@ -7,7 +7,93 @@ export const BVMF = defineExchange({
   timezone: "America/Sao_Paulo",
   assetClass: "equities",
   weekdays: [1, 2, 3, 4, 5],
+  // Default reflects US-DST schedule; US-standard (winter) shifts regular close to 17:55 + closing call to 18:00.
   regular: { start: "10:00", end: "17:00" },
+  afterHours: { start: "17:30", end: "18:00" },
+  sourceUrl:
+    "https://www.b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-hours/equities/equities-market/",
+  calendarThrough: "2028-12-31",
+  seasonalSessions: [
+    // US standard time: continuous 10:00-17:55 + closing call to 18:00, no after-market
+    {
+      from: "2025-01-01",
+      to: "2025-03-08",
+      regular: { start: "10:00", end: "18:00" },
+      afterHours: null,
+    },
+    {
+      from: "2025-03-09",
+      to: "2025-11-01",
+      regular: { start: "10:00", end: "17:00" },
+      afterHours: { start: "17:30", end: "18:00" },
+    },
+    {
+      from: "2025-11-02",
+      to: "2026-03-07",
+      regular: { start: "10:00", end: "18:00" },
+      afterHours: null,
+    },
+    {
+      from: "2026-03-08",
+      to: "2026-10-31",
+      regular: { start: "10:00", end: "17:00" },
+      afterHours: { start: "17:30", end: "18:00" },
+    },
+    {
+      from: "2026-11-01",
+      to: "2027-03-13",
+      regular: { start: "10:00", end: "18:00" },
+      afterHours: null,
+    },
+    {
+      from: "2027-03-14",
+      to: "2027-11-06",
+      regular: { start: "10:00", end: "17:00" },
+      afterHours: { start: "17:30", end: "18:00" },
+    },
+    {
+      from: "2027-11-07",
+      to: "2028-03-11",
+      regular: { start: "10:00", end: "18:00" },
+      afterHours: null,
+    },
+    {
+      from: "2028-03-12",
+      to: "2028-11-04",
+      regular: { start: "10:00", end: "17:00" },
+      afterHours: { start: "17:30", end: "18:00" },
+    },
+    {
+      from: "2028-11-05",
+      to: "2028-12-31",
+      regular: { start: "10:00", end: "18:00" },
+      afterHours: null,
+    },
+  ],
+  sessionOverrides: {
+    // Ash Wednesday late open: pre-open 12:45-13:00, continuous 13:00-17:55, closing call to 18:00
+    "2025-03-05": {
+      preMarket: { start: "12:45", end: "13:00" },
+      regular: { start: "13:00", end: "18:00" },
+      afterHours: null,
+    },
+    "2026-02-18": {
+      preMarket: { start: "12:45", end: "13:00" },
+      regular: { start: "13:00", end: "18:00" },
+      afterHours: null,
+    },
+    "2027-02-10": {
+      preMarket: { start: "12:45", end: "13:00" },
+      regular: { start: "13:00", end: "18:00" },
+      afterHours: null,
+    },
+    // 2028 provisional Ash Wednesday late open expected
+    "2028-03-01": {
+      preMarket: { start: "12:45", end: "13:00" },
+      regular: { start: "13:00", end: "18:00" },
+      afterHours: null,
+    },
+  },
   holidays: {
     "2025-01-01": "New Year's Day",
     "2025-03-03": "Carnival",
@@ -17,6 +103,7 @@ export const BVMF = defineExchange({
     "2025-05-01": "Labour Day",
     "2025-06-19": "Corpus Christi",
     "2025-11-20": "Black Consciousness Day",
+    "2025-12-24": "Christmas Eve",
     "2025-12-25": "Christmas Day",
     "2025-12-31": "New Year's Eve",
     "2026-01-01": "New Year's Day",
@@ -26,7 +113,11 @@ export const BVMF = defineExchange({
     "2026-04-21": "Tiradentes Day",
     "2026-05-01": "Labour Day",
     "2026-06-04": "Corpus Christi",
+    "2026-09-07": "Independence Day",
+    "2026-10-12": "Our Lady of Aparecida",
+    "2026-11-02": "All Souls' Day",
     "2026-11-20": "Black Consciousness Day",
+    "2026-12-24": "Christmas Eve",
     "2026-12-25": "Christmas Day",
     "2026-12-31": "New Year's Eve",
     "2027-01-01": "New Year's Day",
@@ -35,6 +126,24 @@ export const BVMF = defineExchange({
     "2027-03-26": "Good Friday",
     "2027-04-21": "Tiradentes Day",
     "2027-05-27": "Corpus Christi",
+    "2027-09-07": "Independence Day",
+    "2027-10-12": "Our Lady of Aparecida",
+    "2027-11-02": "All Souls' Day",
+    "2027-11-15": "Republic Proclamation Day",
+    "2027-12-24": "Christmas Eve",
     "2027-12-31": "New Year's Eve",
+    // 2028 provisional (rule-derived; verify against official B3 circular when published)
+    "2028-02-28": "Carnival",
+    "2028-02-29": "Carnival",
+    "2028-04-14": "Good Friday",
+    "2028-04-21": "Tiradentes Day",
+    "2028-05-01": "Labour Day",
+    "2028-06-15": "Corpus Christi",
+    "2028-09-07": "Independence Day",
+    "2028-10-12": "Our Lady of Aparecida",
+    "2028-11-02": "All Souls' Day",
+    "2028-11-15": "Republic Proclamation Day",
+    "2028-11-20": "Black Consciousness Day",
+    "2028-12-25": "Christmas Day",
   },
 });

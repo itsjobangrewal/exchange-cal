@@ -8,6 +8,9 @@ export const XASX = defineExchange({
   assetClass: "equities",
   weekdays: [1, 2, 3, 4, 5],
   regular: { start: "10:00", end: "16:00" },
+  sourceUrl:
+    "https://www.asx.com.au/markets/market-resources/trading-hours-calendar/cash-market-trading-hours/trading-calendar",
+  calendarThrough: "2028-12-31",
   holidays: {
     "2025-01-01": "New Year's Day",
     "2025-01-27": "Australia Day (Observed)",
@@ -28,9 +31,23 @@ export const XASX = defineExchange({
     "2027-01-26": "Australia Day",
     "2027-03-26": "Good Friday",
     "2027-03-29": "Easter Monday",
-    "2027-04-26": "ANZAC Day (Observed)",
     "2027-06-14": "King's Birthday",
     "2027-12-27": "Christmas Day (Observed)",
     "2027-12-28": "Boxing Day (Observed)",
+    // 2028 derived/provisional (official ASX 2028 calendar not yet published; early closes omitted as uncertain)
+    "2028-01-03": "New Year's Day (Observed)",
+    "2028-01-26": "Australia Day",
+    "2028-04-14": "Good Friday",
+    "2028-04-17": "Easter Monday",
+    "2028-04-25": "ANZAC Day",
+    "2028-06-12": "King's Birthday",
+    "2028-12-25": "Christmas Day",
+    "2028-12-26": "Boxing Day",
+  },
+  earlyCloses: {
+    "2026-12-24": { close: "14:10", reason: "Christmas Eve (Early Close)" },
+    "2026-12-31": { close: "14:10", reason: "New Year's Eve (Early Close)" },
+    "2027-12-24": { close: "14:10", reason: "Christmas Eve (Early Close)" },
+    "2027-12-31": { close: "14:10", reason: "New Year's Eve (Early Close)" },
   },
 });
